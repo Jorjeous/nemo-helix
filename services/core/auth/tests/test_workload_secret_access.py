@@ -158,13 +158,7 @@ def test_signed_workload_reads_persisted_secret(
         auth_entities = EntityClient(AsyncEntitiesClient.from_client(ctx.async_client.with_headers(auth_headers)))
         assert ctx.test_client.portal is not None
         assert ctx.test_client.portal.call(partial(run_seeding, auth_entities))
-        ctx.test_client.portal.call(
-            partial(
-                apply_embedded_policy_document,
-                auth_entities,
-                skip_static_bootstrap=True,
-            )
-        )
+        ctx.test_client.portal.call(apply_embedded_policy_document)
         admin = ctx.client.with_headers(auth_headers)
         workspaces = WorkspacesClient.from_client(admin)
         workspace = short_unique_name("workload-secret")
